@@ -1,0 +1,903 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Felices Fiestas — Tren México-Querétaro | Frente 6</title>
+<meta name="description" content="El Ing. Anselmo Acosta Viveros les desea a todos felices fiestas e inicio de Año Nuevo: Salud, Paz y Armonía para ustedes y sus familias. Tren México-Querétaro | Frente 6.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+  :root{
+    --gold:#ffcf56; --gold-soft:#ffe9a8; --gold-deep:#e8a93d;
+    --ink:#eaf2ff; --ink-dim:#9db4d8; --accent:#7bf1a8;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%}
+  body{
+    font-family:'Inter',system-ui,-apple-system,'Segoe UI',Roboto,sans-serif;
+    color:var(--ink); background:#04061a; overflow-x:hidden;
+    background-image:
+      radial-gradient(1000px 560px at 50% -8%, rgba(46,94,210,.30), transparent 60%),
+      radial-gradient(820px 640px at 88% 112%, rgba(20,120,70,.20), transparent 60%),
+      radial-gradient(640px 480px at 8% 96%, rgba(120,40,120,.12), transparent 60%),
+      linear-gradient(180deg,#050816 0%,#04061a 55%,#02040d 100%);
+    min-height:100vh; min-height:100dvh;
+    -webkit-tap-highlight-color:transparent;
+  }
+  /* temas de estilo: se alternan con el botón "Cambiar estilo" */
+  body.theme-verde{
+    background-image:
+      radial-gradient(1000px 560px at 50% -8%, rgba(24,140,84,.34), transparent 60%),
+      radial-gradient(820px 640px at 88% 112%, rgba(200,150,40,.18), transparent 60%),
+      radial-gradient(640px 480px at 8% 96%, rgba(20,90,60,.16), transparent 60%),
+      linear-gradient(180deg,#03140b 0%,#04150d 55%,#020a06 100%);
+  }
+  body.theme-morado{
+    background-image:
+      radial-gradient(1000px 560px at 50% -8%, rgba(120,50,180,.32), transparent 60%),
+      radial-gradient(820px 640px at 88% 112%, rgba(46,94,210,.20), transparent 60%),
+      radial-gradient(640px 480px at 8% 96%, rgba(200,60,120,.14), transparent 60%),
+      linear-gradient(180deg,#0d0518 0%,#0a0618 55%,#04020c 100%);
+  }
+  #bg{position:fixed;inset:0;z-index:0;pointer-events:none}
+
+  .wrap{position:relative;z-index:2;max-width:680px;margin:0 auto;padding:14px clamp(12px,3.5vw,22px) 24px;display:flex;flex-direction:column;align-items:center}
+
+  /* ===== MEMBRETE compacto: logos + nombre oficial ===== */
+  .membrete{display:flex;flex-direction:column;align-items:center;text-align:center;width:100%;
+    opacity:0; transform:translateY(14px); visibility:hidden;
+    transition:opacity 1.4s ease, transform 1.4s ease, visibility 0s linear 1.4s;}
+  .membrete.show{opacity:1; transform:translateY(0); visibility:visible;
+    transition:opacity 1.4s ease, transform 1.4s ease;}
+  .logos{display:flex;align-items:center;justify-content:center;gap:clamp(10px,3vw,20px);flex-wrap:wrap}
+  .logos img.logo{height:clamp(62px,15vw,92px);width:auto;max-width:36vw;object-fit:contain;filter:drop-shadow(0 6px 16px rgba(0,0,0,.55))}
+  .empresa{
+    margin-top:8px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;
+    font-size:clamp(15px,4.4vw,23px);color:var(--gold-soft);text-align:center;line-height:1.25;
+    text-shadow:0 2px 12px rgba(0,0,0,.65);
+  }
+  .empresa .sep{color:var(--gold);margin:0 .18em}
+  .lema{margin-top:2px;font-size:clamp(10px,2.6vw,12px);letter-spacing:.30em;text-transform:uppercase;color:var(--ink-dim)}
+  .filete{width:min(420px,78%);height:1px;margin:10px auto 0;background:linear-gradient(90deg,transparent,var(--gold),transparent);opacity:.55}
+
+  /* ===== ÁRBOL compacto (sin recuadro: se funde con el fondo) ===== */
+  #treeBox{position:relative;width:100%;margin-top:0}
+  #tree{display:block;width:100%;height:auto}
+  .mono-line{
+    text-align:center;font-family:ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace;
+    font-size:clamp(10.5px,2.6vw,12.5px);color:var(--accent);margin-top:-8px;min-height:1.2em;
+  }
+  .mono-line .dim{color:var(--ink-dim)}
+
+  /* ===== TÍTULO Y MENSAJE compactos ===== */
+  h1.title{
+    font-family:'Dancing Script',cursive;font-weight:700;text-align:center;
+    font-size:clamp(40px,9.5vw,64px);line-height:1.02;margin-top:8px;
+    background:linear-gradient(180deg,#fff3c4,var(--gold) 55%,var(--gold-deep));
+    -webkit-background-clip:text;background-clip:text;color:transparent;
+    filter:drop-shadow(0 4px 16px rgba(255,180,60,.25));
+  }
+  .subtitle{margin-top:2px;font-size:clamp(11px,2.8vw,14px);letter-spacing:.32em;text-transform:uppercase;color:var(--ink-dim);text-align:center}
+  .mensaje{margin-top:14px;text-align:center;max-width:600px}
+  .mensaje .para{font-size:clamp(15px,3.6vw,18.5px);line-height:1.55;color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+  .mensaje .para strong{color:var(--gold-soft)}
+  .wishes{display:flex;justify-content:center;gap:8px;flex-wrap:wrap;margin-top:12px}
+  .chip{
+    display:inline-flex;align-items:center;gap:7px;padding:7px 17px;border-radius:999px;
+    border:1px solid rgba(255,207,86,.5);background:rgba(255,207,86,.08);
+    font-weight:700;letter-spacing:.08em;font-size:14px;color:var(--gold-soft);
+    box-shadow:0 4px 14px rgba(0,0,0,.35);
+  }
+  .chip .star{color:var(--gold);font-size:12px}
+  .firma{margin-top:14px;font-size:clamp(14px,3.2vw,16.5px);color:var(--ink);text-shadow:0 1px 10px rgba(0,0,0,.7)}
+  .firma .nombre-firma{font-family:'Dancing Script',cursive;font-size:clamp(25px,6vw,33px);color:var(--gold-soft);display:block;margin-top:1px}
+  .firma .cargo{font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-dim)}
+
+  .controls{display:flex;justify-content:center;gap:6px;flex-wrap:wrap;margin-top:10px;width:100%}
+  .btn{
+    font:inherit;font-size:11.5px;font-weight:600;cursor:pointer;color:var(--ink);line-height:1.15;
+    background:rgba(255,255,255,.07);border:1px solid rgba(160,190,255,.4);border-radius:999px;padding:6px 11px;
+    transition:transform .15s ease,background .15s ease;min-height:30px;
+  }
+  .btn:hover{background:rgba(255,255,255,.13);transform:translateY(-1px)}
+  .btn:active{transform:translateY(0) scale(.98)}
+  .btn.primary{color:#0a1030;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-color:transparent}
+  .btn.primary:hover{filter:brightness(1.06)}
+  .btn .ic{margin-right:4px;font-size:11px}
+  .sound-hint{
+    position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;
+    padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink);
+    background:rgba(10,16,48,.82);border:1px solid rgba(255,207,86,.65);
+    box-shadow:0 6px 22px rgba(0,0,0,.45);backdrop-filter:blur(4px);
+    animation:pulseHint 1.6s ease-in-out infinite;pointer-events:none;max-width:92vw;text-align:center;
+  }
+  @keyframes pulseHint{0%,100%{opacity:.75}50%{opacity:1}}
+  .sound-hint[hidden]{display:none}
+  .tip{margin-top:6px;font-size:11px;color:var(--ink-dim);text-align:center;padding:0 8px;line-height:1.45}
+  footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--ink-dim);line-height:1.6;padding:0 8px}
+  footer .mono{font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
+
+  @media (max-width:480px){
+    .btn{padding:5px 9px;font-size:11px;min-height:28px}
+    .logos img.logo{max-width:34vw}
+  }
+  </style>
+</head>
+<body>
+<canvas id="bg"></canvas>
+<div class="sound-hint" id="soundHint" hidden>&#128266; Toca la pantalla para activar el sonido</div>
+
+<div class="wrap">
+
+  <!-- ===== MEMBRETE: Tren México-Querétaro | Frente 6 ===== -->
+  <header class="membrete">
+    <div class="logos">
+      <img class="logo" src="assets/logo-frente6.png" alt="Logotipo Tren México-Querétaro, Frente 6">
+      <img class="logo" src="assets/logo-agrupamiento.png" alt="Logotipo Agrupamiento de Ingenieros Felipe Ángeles">
+    </div>
+    <div class="empresa">Tren México-Querétaro<span class="sep">|</span>Frente 6</div>
+    <div class="lema">Cumpliremos la misión</div>
+    <div class="filete"></div>
+  </header>
+
+  <!-- ===== ÁRBOL DE CARACTERES: se arma poco a poco y gira ===== -->
+  <section id="treeBox" aria-label="Árbol de Navidad girando, formado únicamente con caracteres de código">
+    <canvas id="tree"></canvas>
+  </section>
+  <p class="mono-line"><span class="dim">$</span> python3 arbolito.py --girar <span class="dim" id="monoStatus">…armando el árbol</span></p>
+
+  <h1 class="title">Felices Fiestas</h1>
+  <div class="subtitle">e inicio de Año Nuevo <span id="anioNuevo">2027</span></div>
+
+  <!-- ===== MENSAJE ===== -->
+  <section class="mensaje">
+    <p class="para">El <strong>Ing. Anselmo Acosta Viveros</strong> les desea a todos ustedes
+      <strong>felices fiestas e inicio de Año Nuevo</strong>.</p>
+    <p class="para" style="margin-top:10px">Les deseo todo lo mejor para ustedes y sus familias:</p>
+    <div class="wishes">
+      <span class="chip"><span class="star">&#10022;</span> Salud</span>
+      <span class="chip"><span class="star">&#10022;</span> Paz</span>
+      <span class="chip"><span class="star">&#10022;</span> Armonía</span>
+    </div>
+    <p class="firma">Con aprecio y los mejores deseos,
+      <span class="nombre-firma">Ing. Anselmo Acosta Viveros</span>
+      <span class="cargo">Ingeniero en Sistemas · Suministros y Adquisiciones</span>
+    </p>
+  </section>
+
+  <div class="controls">
+    <button class="btn primary" id="btnFuegos" type="button" aria-label="Lanzar fuegos artificiales">Lanzar fuegos</button>
+    <button class="btn" id="btnArmar" type="button" aria-label="Volver a armar el árbol">Re-armar árbol</button>
+    <button class="btn" id="btnEstilo" type="button" aria-label="Cambiar estilo del árbol">Cambiar estilo</button>
+    <button class="btn" id="btnSonido" type="button" aria-pressed="true"><span class="ic" id="sonidoIc">&#128266;</span><span id="sonidoTxt">Silenciar</span></button>
+  </div>
+  <p class="tip">El sonido viene activado por defecto: melodía, silbato, estallido y crepitación. Toca cualquier parte de la pantalla para lanzar un fuego artificial.</p>
+
+  <footer>
+    Hecho con caracteres, código y cariño &middot; <span class="mono">compilado_con_gratitud = true</span><br>
+    Tren México-Querétaro | Frente 6 &middot; Que el próximo año venga lleno de salud, paz y armonía para todos.
+  </footer>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var isMobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 560;
+  document.getElementById("anioNuevo").textContent = new Date().getFullYear() + 1;
+
+  /* ============================================================
+     AUDIO: melodía navideña + silbato, estallido y crepitar
+     ============================================================ */
+  var AudioContextClass = window.AudioContext || window.webkitAudioContext;
+  var sampleFiles = AudioContextClass && Promise.all(["launch", "burst"].map(function(name){
+    return fetch("assets/firework-" + name + ".wav").then(function(response){
+      if(!response.ok) throw new Error("No se pudo cargar el sonido del fuego artificial");
+      return response.arrayBuffer();
+    });
+  })).catch(function(){ return null; });
+
+  var AudioSys = {
+    ctx:null, master:null, on:false, musicTimer:null, step:0,
+    clips:null, clipsReady:null, resumeTask:null,
+    voices:{launch:new Set(), burst:new Set()},
+    ensure:function(){
+      if(this.ctx) return true;
+      if(!AudioContextClass) return false;
+      var ctx = new AudioContextClass();
+      this.ctx = ctx;
+      this.master = ctx.createGain();
+      this.master.gain.value = 0;
+      this.master.connect(ctx.destination);
+      var self = this;
+      this.clipsReady = sampleFiles.then(function(files){
+        if(!files) return;
+        return Promise.all(files.map(function(file){ return ctx.decodeAudioData(file); })).then(function(clips){
+          self.clips = {launch:clips[0], burst:clips[1]};
+        });
+      }).catch(function(){});
+      return true;
+    },
+    setActive:function(active){
+      if(!this.ctx || active === this.on) return;
+      this.on = active;
+      var now = this.ctx.currentTime;
+      this.master.gain.setTargetAtTime(active ? 1 : 0, now, 0.012);
+      if(!active){
+        this.stopMusic();
+        Object.values(this.voices).forEach(function(voices){
+          voices.forEach(function(source){ source.stop(now + 0.06); });
+        });
+      }
+    },
+    tone:function(freq, t0, dur, type, vol){
+      var o = this.ctx.createOscillator(), g = this.ctx.createGain();
+      o.type = type || "sine"; o.frequency.value = freq;
+      g.gain.setValueAtTime(0, t0);
+      g.gain.linearRampToValueAtTime(vol, t0 + 0.015);
+      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
+      o.connect(g); g.connect(this.master);
+      o.start(t0); o.stop(t0 + dur + 0.05);
+    },
+    bell:function(freq, t0, vol){
+      this.tone(freq, t0, 1.6, "sine", vol);
+      this.tone(freq*2.01, t0, 0.9, "sine", vol*0.45);
+      this.tone(freq*2.74, t0, 0.5, "sine", vol*0.22);
+      this.tone(freq*4.07, t0, 0.28, "sine", vol*0.12);
+    },
+    MELODY:[329.63,329.63,329.63, 0, 329.63,329.63,329.63, 0,
+            329.63,392.00,261.63,293.66,329.63, 0,0,0,
+            349.23,349.23,349.23,349.23,349.23,329.63,329.63,329.63,
+            293.66,293.66,329.63,293.66,392.00, 0,0,0],
+    startMusic:function(){
+      if(!this.on || this.ctx.state !== "running" || this.musicTimer) return;
+      var self = this;
+      var tick = function(){
+        var f = self.MELODY[self.step % self.MELODY.length];
+        self.step++;
+        if(f > 0){
+          var t = self.ctx.currentTime + 0.03;
+          self.bell(f, t, 0.047);
+          self.bell(f*2, t, 0.013);
+        }
+      };
+      tick();
+      this.musicTimer = setInterval(tick, 380);
+    },
+    stopMusic:function(){
+      if(this.musicTimer){ clearInterval(this.musicTimer); this.musicTimer = null; }
+    },
+    playEffect:function(name, volume, duration){
+      if(!this.on) return;
+      var self = this;
+      var requestedAt = performance.now();
+      function play(){
+        var voices = self.voices[name];
+        if(!self.on || self.ctx.state !== "running" || !self.clips || voices.size >= 2) return;
+        var source = self.ctx.createBufferSource();
+        var gain = self.ctx.createGain();
+        source.buffer = self.clips[name];
+        if(duration) source.playbackRate.value = Math.min(1.4, Math.max(0.78, source.buffer.duration/duration));
+        gain.gain.value = volume;
+        source.connect(gain); gain.connect(self.master);
+        voices.add(source);
+        source.onended = function(){
+          voices.delete(source);
+          source.disconnect(); gain.disconnect();
+        };
+        source.start();
+      }
+      if(this.clips && this.ctx.state === "running") play();
+      else Promise.all([this.clipsReady, this.resumeTask]).then(function(){
+        if(performance.now()-requestedAt < 180) play();
+      });
+    }
+  };
+
+  /* ============================================================
+     FONDO: estrellas + nieve + cohetes con estela + explosiones
+     ============================================================ */
+  var bg = document.getElementById("bg");
+  var bctx = bg.getContext("2d");
+  var BW = 0, BH = 0;
+  var bgDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1 : 1.5);
+  var treeDpr = Math.min(window.devicePixelRatio || 1, isMobile ? 1.35 : 2);
+  var sparkLimit = isMobile ? 240 : 420;
+  var rocketLimit = isMobile ? 3 : 4;
+  var stars = [], flakes = [], rockets = [], sparks = [], smokes = [];
+  var FW_COLORS = ["#ffcf56","#ff5d5d","#4cc9f0","#f72585","#7bf1a8","#ffffff","#ff9f43"];
+  var lastLaunch = 0;
+
+  function newFlake(anywhere){
+    return { x:Math.random()*BW, y:anywhere ? Math.random()*BH : -8,
+             r:Math.random()*2.2+0.8, vy:0.35+Math.random()*0.9,
+             sway:Math.random()*Math.PI*2, swaySp:0.008+Math.random()*0.02, a:0.35+Math.random()*0.6 };
+  }
+  function sizeBg(){
+    BW = window.innerWidth; BH = window.innerHeight;
+    bg.width = BW*bgDpr; bg.height = BH*bgDpr;
+    bg.style.width = BW+"px"; bg.style.height = BH+"px";
+    bctx.setTransform(bgDpr,0,0,bgDpr,0,0);
+    stars = [];
+    var n = Math.floor(BW*BH/9000);
+    for(var i=0;i<n;i++) stars.push({x:Math.random()*BW, y:Math.random()*BH, r:Math.random()*1.4+0.3, p:Math.random()*Math.PI*2, s:0.5+Math.random()*1.5});
+    if(flakes.length === 0) for(var j=0;j<(isMobile ? 64 : 110);j++) flakes.push(newFlake(true));
+  }
+  function launchFirework(tx, ty){
+    if(document.hidden || rockets.length >= rocketLimit) return;
+    var x = (typeof tx === "number") ? tx : BW*(0.15+Math.random()*0.7);
+    var targetY = (typeof ty === "number" && ty > 60) ? Math.min(ty, BH*0.9) : BH*(0.18+Math.random()*0.35);
+    var vy = -(10.5+Math.random()*3.5);
+    rockets.push({ x:x, y:BH+6, vy:vy, targetY:targetY,
+                   color:FW_COLORS[Math.floor(Math.random()*FW_COLORS.length)] });
+    var est = Math.max(0.5, Math.min(1.4, (BH - targetY) / (Math.abs(vy)*62)));
+    AudioSys.playEffect("launch", 0.30, est);
+  }
+  function addSpark(x, y, vx, vy, color, opts){
+    if(sparks.length >= sparkLimit) return;
+    opts = opts || {};
+    sparks.push({ x:x, y:y, px:x, py:y, vx:vx, vy:vy, life:1,
+      decay: opts.decay || (0.008 + Math.random()*0.012),
+      color:color, r: opts.r || (1 + Math.random()*1.7),
+      g: (opts.g !== undefined ? opts.g : 0.045),
+      drag: opts.drag || 0.985,
+      flicker: !!opts.flicker, comet: !!opts.comet,
+      splitAt: opts.splitAt || 0, splitDone:false });
+  }
+  function explode(x, y, color){
+    var roll = Math.random();
+    var type = roll<0.30 ? "peony" : (roll<0.55 ? "willow" : (roll<0.70 ? "ring" : (roll<0.85 ? "palm" : "pistil")));
+    var i, ang, sp;
+    if(type === "peony"){
+      var n = (isMobile ? 45 : 80) + Math.floor(Math.random()*(isMobile ? 14 : 30));
+      for(i=0;i<n;i++){
+        ang = Math.random()*Math.PI*2; sp = 0.6 + Math.random()*3.6;
+        addSpark(x, y, Math.cos(ang)*sp, Math.sin(ang)*sp, Math.random()<0.16 ? "#ffffff" : color, {flicker:true});
+      }
+    } else if(type === "willow"){
+      var golds = ["#ffd166","#ffcf56","#f4b942","#ffe9a8"];
+      for(i=0;i<(isMobile ? 45 : 70);i++){
+        ang = Math.random()*Math.PI*2; sp = 1.2 + Math.random()*2.6;
+        addSpark(x, y, Math.cos(ang)*sp, Math.sin(ang)*sp - 0.6, golds[i%golds.length],
+          {g:0.075, drag:0.99, decay:0.004 + Math.random()*0.004, r:1.6, flicker:true});
+      }
+    } else if(type === "ring"){
+      var n2 = isMobile ? 42 : 64, rsp = 3.1 + Math.random()*0.5;
+      for(i=0;i<n2;i++){
+        ang = (i/n2)*Math.PI*2;
+        addSpark(x, y, Math.cos(ang)*rsp, Math.sin(ang)*rsp, color, {flicker:true, decay:0.010 + Math.random()*0.006});
+      }
+    } else if(type === "palm"){
+      var comets = 10 + Math.floor(Math.random()*4);
+      for(i=0;i<comets;i++){
+        ang = -Math.PI/2 + (i/(comets-1) - 0.5)*1.9; sp = 4.2 + Math.random()*1.8;
+        addSpark(x, y, Math.cos(ang)*sp, Math.sin(ang)*sp, color,
+          {g:0.09, drag:0.992, decay:0.005 + Math.random()*0.004, r:2.2, comet:true, splitAt:0.45});
+      }
+    } else {
+      for(i=0;i<(isMobile ? 36 : 56);i++){
+        ang = Math.random()*Math.PI*2; sp = 2.8 + Math.random()*0.9;
+        addSpark(x, y, Math.cos(ang)*sp, Math.sin(ang)*sp, color, {flicker:true});
+      }
+      for(i=0;i<(isMobile ? 16 : 26);i++){
+        ang = Math.random()*Math.PI*2; sp = 0.5 + Math.random()*1.1;
+        addSpark(x, y, Math.cos(ang)*sp, Math.sin(ang)*sp, "#ffffff", {flicker:true, decay:0.014});
+      }
+    }
+    for(i=0;i<(isMobile ? 3 : 7);i++){
+      smokes.push({ x:x + (Math.random()-0.5)*36, y:y + (Math.random()-0.5)*36,
+        r:8 + Math.random()*14, vy:-(0.15 + Math.random()*0.3), life:1, decay:0.006 + Math.random()*0.006 });
+    }
+    AudioSys.playEffect("burst", type === "willow" || type === "palm" ? 0.60 : 0.50);
+  }
+  function drawBg(t, dt){
+    bctx.clearRect(0,0,BW,BH);
+    var i, s;
+    for(i=0;i<stars.length;i++){
+      s = stars[i];
+      bctx.globalAlpha = (0.35 + 0.65*Math.abs(Math.sin(t*0.001*s.s + s.p)))*0.9;
+      bctx.fillStyle = "#cfe0ff";
+      bctx.beginPath(); bctx.arc(s.x, s.y, s.r, 0, Math.PI*2); bctx.fill();
+    }
+    bctx.globalAlpha = 1;
+    /* nieve */
+    bctx.fillStyle = "#ffffff";
+    for(i=0;i<flakes.length;i++){
+      var f = flakes[i];
+      f.y += f.vy*dt; f.sway += f.swaySp*dt; f.x += Math.sin(f.sway)*0.5*dt;
+      if(f.y > BH+10){ flakes[i] = newFlake(false); continue; }
+      if(f.x < -10) f.x = BW+10; if(f.x > BW+10) f.x = -10;
+      bctx.globalAlpha = f.a;
+      bctx.beginPath(); bctx.arc(f.x, f.y, f.r, 0, Math.PI*2); bctx.fill();
+    }
+    bctx.globalAlpha = 1;
+    /* lanzamientos automáticos */
+    if(!reduced && t - lastLaunch > 2600 + Math.random()*800){
+      launchFirework(); lastLaunch = t;
+    }
+    /* cohetes: se VEN subir con estela de chispas y humo */
+    for(i=rockets.length-1;i>=0;i--){
+      var r = rockets[i];
+      var px = r.x, py = r.y;
+      r.y += r.vy*dt; r.vy += 0.055*dt;
+      r.x += Math.sin(t*0.01 + r.y*0.02)*0.35*dt;
+      bctx.save();
+      bctx.globalCompositeOperation = "lighter";
+      bctx.strokeStyle = r.color; bctx.lineWidth = 2.4; bctx.lineCap = "round";
+      bctx.shadowBlur = isMobile ? 0 : 12; bctx.shadowColor = r.color;
+      bctx.beginPath(); bctx.moveTo(px, py+14); bctx.lineTo(r.x, r.y); bctx.stroke();
+      for(var e=0;e<(isMobile ? 1 : 2) && sparks.length<sparkLimit;e++){
+        if(Math.random() < 0.9){
+          sparks.push({ x:r.x, y:r.y+8, px:r.x, py:r.y+8,
+                        vx:(Math.random()-0.5)*1.1, vy:1.2+Math.random()*1.6,
+                        life:0.5+Math.random()*0.5, decay:0.03+Math.random()*0.03,
+                        color: Math.random()<0.5 ? r.color : "#ffd166", r:1.2,
+                        g:0.03, drag:0.98, flicker:true, comet:false, splitAt:0, splitDone:true });
+        }
+      }
+      bctx.fillStyle = "#ffffff";
+      bctx.beginPath(); bctx.arc(r.x, r.y, 2.6, 0, Math.PI*2); bctx.fill();
+      bctx.restore();
+      if(Math.random() < (isMobile ? 0.12 : 0.3)){
+        smokes.push({ x:r.x, y:r.y+12, r:3+Math.random()*4, vy:0.35, life:0.7, decay:0.02 });
+      }
+      if(r.y <= r.targetY || r.vy > -1){ explode(r.x, r.y, r.color); rockets.splice(i,1); }
+    }
+    /* humo tenue de las explosiones */
+    for(i=smokes.length-1;i>=0;i--){
+      var sm = smokes[i];
+      sm.y += sm.vy*dt; sm.x += 0.15*dt; sm.r += 0.35*dt; sm.life -= sm.decay*dt;
+      if(sm.life <= 0){ smokes.splice(i,1); continue; }
+      bctx.globalAlpha = sm.life*0.07;
+      bctx.fillStyle = "#cfd8e6";
+      bctx.beginPath(); bctx.arc(sm.x, sm.y, sm.r, 0, Math.PI*2); bctx.fill();
+    }
+    bctx.globalAlpha = 1;
+    /* chispas con brillo aditivo, parpadeo final y divisiones */
+    bctx.save();
+    bctx.globalCompositeOperation = "lighter";
+    bctx.lineCap = "round";
+    for(i=sparks.length-1;i>=0;i--){
+      var p = sparks[i];
+      p.px = p.x; p.py = p.y;
+      p.x += p.vx*dt; p.y += p.vy*dt; p.vy += p.g*dt; p.vx *= 1-(1-p.drag)*dt;
+      if(p.drag === 0.985) p.vy *= 1-0.005*dt;
+      p.life -= p.decay*dt;
+      if(p.splitAt && !p.splitDone && p.life < p.splitAt){
+        p.splitDone = true;
+        for(var k=0;k<4;k++){
+          var sa = Math.atan2(p.vy, p.vx) + k*Math.PI/2 + 0.4;
+          addSpark(p.x, p.y, Math.cos(sa)*1.8, p.vy*0.4 + Math.sin(sa)*1.2, p.color, {flicker:true, decay:0.02});
+        }
+      }
+      if(p.comet && sparks.length<sparkLimit && Math.random() < (isMobile ? 0.28 : 0.55)){
+        sparks.push({ x:p.x, y:p.y, px:p.x, py:p.y,
+                      vx:(Math.random()-0.5)*0.7, vy:0.8+Math.random(),
+                      life:0.6, decay:0.035, color:"#ffd166", r:1.1,
+                      g:0.03, drag:0.98, flicker:true, comet:false, splitAt:0, splitDone:true });
+      }
+      if(p.life <= 0){
+        if(Math.random() < 0.10){
+          for(var c=0;c<2 && sparks.length<sparkLimit;c++){
+            sparks.push({ x:p.x, y:p.y, px:p.x, py:p.y,
+                          vx:(Math.random()-0.5)*1.6, vy:(Math.random()-0.5)*1.6,
+                          life:0.35, decay:0.09, color:"#ffffff", r:0.9,
+                          g:0.01, drag:0.95, flicker:false, comet:false, splitAt:0, splitDone:true });
+          }
+        }
+        sparks.splice(i,1);
+        continue;
+      }
+      var alpha = Math.max(p.life, 0);
+      if(p.flicker && p.life < 0.45 && Math.random() < 0.35) alpha *= 0.25;
+      bctx.globalAlpha = alpha;
+      bctx.strokeStyle = p.color;
+      bctx.lineWidth = Math.max(p.r*p.life, 0.6);
+      bctx.beginPath(); bctx.moveTo(p.px, p.py); bctx.lineTo(p.x, p.y); bctx.stroke();
+    }
+    bctx.restore();
+    bctx.globalAlpha = 1;
+  }
+
+  /* ============================================================
+     ÁRBOL 3D DE CARACTERES: se arma poco a poco y luego gira
+     ============================================================ */
+  var treeC = document.getElementById("tree");
+  var tctx = treeC.getContext("2d");
+  var TW = 0, TH = 0;
+  var particles = [];
+  var FOLIAGE = ["#","*","x","X","v","V","w","W","%","@","+","=","<",">","/","\\","{","}",";"];
+  var FOLIAGE_W = [10,9,8,7,7,6,6,5,4,4,5,4,3,3,3,3,2,2,2];
+  var LIGHT_CHARS = ["*","o","@","+","#"];
+  var LIGHT_COLORS = ["#ffd166","#ff5d5d","#4cc9f0","#f72585","#ffffff","#7bf1a8","#ff9f43"];
+  var GREENS = ["#2ecc71","#27ae60","#1db954","#58d68d","#1e8449","#82e0aa","#229954"];
+  /* Estrella clásica de 5 puntas RELLENA, en rejilla fina de 21x21:
+     se prueban los 10 vértices alternados (exterior/interior) y se
+     marca "*" todo punto dentro del polígono. Las 5 puntas se
+     reconocen claramente, simétrica y a la medida del árbol. */
+  function buildStarMap(){
+    var N = 21, cxm = 10, cym = 10.6, R = 9.4, rIn = 3.95;
+    var pts = [];
+    for(var i=0;i<10;i++){
+      var ang = -Math.PI/2 + i*Math.PI/5;
+      var rad = (i % 2 === 0) ? R : rIn;
+      pts.push([cxm + rad*Math.cos(ang), cym + rad*Math.sin(ang)*1.12]);
+    }
+    function inside(px, py){
+      var inside = false;
+      for(var i=0, j=9; i<10; j=i++){
+        var xi = pts[i][0], yi = pts[i][1], xj = pts[j][0], yj = pts[j][1];
+        var hit = ((yi > py) !== (yj > py)) &&
+                  (px < (xj-xi)*(py-yi)/(yj-yi) + xi);
+        if(hit) inside = !inside;
+      }
+      return inside;
+    }
+    var rows = [];
+    for(var y=0;y<N;y++){
+      var row = "";
+      for(var x=0;x<N;x++) row += inside(x, y) ? "*" : ".";
+      rows.push(row);
+    }
+    return rows;
+  }
+  var STAR_MAP = buildStarMap();
+
+  function pickWeighted(){
+    var total = 0, i;
+    for(i=0;i<FOLIAGE_W.length;i++) total += FOLIAGE_W[i];
+    var r = Math.random()*total;
+    for(i=0;i<FOLIAGE_W.length;i++){ r -= FOLIAGE_W[i]; if(r<=0) return FOLIAGE[i]; }
+    return "*";
+  }
+
+  var buildStart = 0;          /* instante en que inicia el armado */
+  var BUILD_MS = 8000;         /* armado lento y vistoso: ~8 s */
+  var monoStatus = document.getElementById("monoStatus");
+
+  function buildTree(){
+    particles = [];
+    var N_LEAF = isMobile ? 700 : 1050;
+    var N_LIGHT = isMobile ? 105 : 150;
+    var N_GAR = isMobile ? 130 : 170;
+    var i, h, ang, rad;
+    /* orden de aparición: primero el tronco, luego el follaje de abajo
+       hacia arriba, las luces y la guirnalda, y al final la estrella */
+    for(i=0;i<N_LEAF;i++){
+      h = Math.pow(Math.random(), 0.85);
+      var coneR = 0.06 + 0.94*h;
+      ang = Math.random()*Math.PI*2;
+      rad = coneR * (0.55 + 0.45*Math.sqrt(Math.random()));
+      particles.push({ type:"leaf", h:h, ang:ang, rad:rad,
+        ch:pickWeighted(), color:GREENS[Math.floor(Math.random()*GREENS.length)],
+        phase:Math.random()*Math.PI*2, size:0.8+Math.random()*0.5,
+        born: 0.14 + (1-h)*0.42 + Math.random()*0.24 });
+    }
+    for(i=0;i<N_LIGHT;i++){
+      h = Math.random();
+      var coneR2 = 0.06 + 0.94*h;
+      ang = Math.random()*Math.PI*2;
+      rad = coneR2 * (0.82 + 0.18*Math.random());
+      particles.push({ type:"light", h:h, ang:ang, rad:rad,
+        ch:LIGHT_CHARS[Math.floor(Math.random()*LIGHT_CHARS.length)],
+        color:LIGHT_COLORS[Math.floor(Math.random()*LIGHT_COLORS.length)],
+        phase:Math.random()*Math.PI*2, size:1+Math.random()*0.45,
+        born: 0.60 + Math.random()*0.22 });
+    }
+    var turns = 3.2, garlandN = N_GAR;
+    for(i=0;i<garlandN;i++){
+      var s = i/(garlandN-1);
+      var gh = 0.08 + 0.88*s;
+      var gr = (0.06 + 0.94*gh) * 1.04;
+      particles.push({ type:"garland", h:gh, ang:s*turns*Math.PI*2, rad:gr,
+        ch:(i%3===0 ? "*" : "+"), color:"#ffcf56",
+        phase:s*10, size:1.05, born: 0.45 + s*0.4 });
+    }
+    for(i=0;i<90;i++){
+      var th = Math.random();
+      var tang = Math.random()*Math.PI*2;
+      particles.push({ type:"trunk", h:th, ang:tang, rad:0.09+Math.random()*0.05,
+        ch:["H","#","|"][Math.floor(Math.random()*3)], color: Math.random()<0.5 ? "#b07d4f" : "#8d5a33",
+        phase:0, size:0.95, born: Math.random()*0.18 });
+    }
+    for(i=0;i<particles.length;i++){
+      var particle = particles[i];
+      particle.x = particle.rad*Math.cos(particle.ang);
+      particle.z = particle.rad*Math.sin(particle.ang);
+    }
+    buildStart = performance.now() + 1400;
+  }
+
+  function sizeTree(){
+    var box = document.getElementById("treeBox");
+    var w = box.clientWidth || 600;
+    var h = Math.max(300, Math.min(460, w*0.72));
+    TW = w; TH = h;
+    treeC.width = w*treeDpr; treeC.height = h*treeDpr;
+    treeC.style.height = h+"px";
+    tctx.setTransform(treeDpr,0,0,treeDpr,0,0);
+  }
+
+  var treeFonts = [];
+  var fontSteps = isMobile ? 2 : 10;
+  var rot = 0;
+  var assembled = false;
+
+  function drawTree(t, dt){
+    tctx.clearRect(0,0,TW,TH);
+    var progress = Math.min(1, (t - buildStart)/BUILD_MS);
+    if(progress >= 1 && !assembled){
+      assembled = true;
+      /* Al terminar el árbol, entran con transición los elementos
+         de Tren México-Querétaro | Frente 6 */
+      document.querySelector(".membrete").classList.add("show");
+      monoStatus.textContent = "· árbol listo — ¡felices fiestas!";
+      /* cohetes de celebración al terminar de armarse */
+      launchFirework(BW*0.28, BH*0.3);
+      setTimeout(function(){ launchFirework(BW*0.72, BH*0.24); }, 280);
+    }
+    var cx = TW/2;
+    var topY = TH*0.15;
+    var treeH = TH*0.70;
+    var maxR = Math.min(TW*0.36, TH*0.42);
+    var baseFont = Math.max(10, Math.min(19, TW*0.026));
+    var f = maxR*4.2;
+    /* giro muy lento y suave: durante el armado aún más despacio */
+    var speed = reduced ? 0.0009 : (progress < 1 ? 0.0013 : 0.0028);
+    rot += speed*dt;
+    var cosR = Math.cos(rot), sinR = Math.sin(rot);
+
+    var drawList = [];
+    var i, p;
+    for(i=0;i<particles.length;i++){
+      p = particles[i];
+      var local = (progress - p.born) / 0.12;   /* 0..1 de aparición de esta partícula */
+      if(local <= 0) continue;
+      var scaleIn = local >= 1 ? 1 : (0.3 + 0.7*local);
+      var wx = p.x*maxR, wz = p.z*maxR;
+      var wy = p.type === "trunk" ? topY + treeH + p.h*TH*0.085 : topY + p.h*treeH;
+      var xr = wx*cosR - wz*sinR;
+      var zr = wx*sinR + wz*cosR;
+      var persp = f/(f - zr);
+      var depth = (zr/maxR + 1)/2;
+      drawList.push({ p:p, x:cx + xr*persp, y:wy, z:zr, persp:persp, depth:depth, scaleIn:scaleIn, local:local });
+    }
+    drawList.sort(function(a,b){ return a.z - b.z; });
+
+    tctx.textAlign = "center"; tctx.textBaseline = "middle";
+    for(i=0;i<drawList.length;i++){
+      var d = drawList[i]; p = d.p;
+      var alpha = (0.22 + 0.78*d.depth) * Math.min(1, d.local*1.6);
+      var fs = baseFont * p.size * d.persp * d.scaleIn;
+      var col = p.color;
+      if(p.type === "light"){
+        var pulse = 0.55 + 0.45*Math.sin(t*0.004 + p.phase*3);
+        alpha = (0.35 + 0.65*d.depth) * (0.45 + 0.55*pulse) * Math.min(1, d.local*1.6);
+        tctx.shadowBlur = isMobile ? 0 : 14*pulse*d.depth;
+        tctx.shadowColor = col;
+      } else if(p.type === "garland"){
+        var gp = 0.6 + 0.4*Math.sin(t*0.003 + p.phase);
+        alpha *= (0.55 + 0.45*gp);
+        tctx.shadowBlur = isMobile ? 0 : 8*gp*d.depth;
+        tctx.shadowColor = "#ffcf56";
+      } else {
+        tctx.shadowBlur = 0;
+      }
+      tctx.globalAlpha = Math.max(0.05, Math.min(1, alpha));
+      var fontIndex = Math.round(fs*fontSteps);
+      if(!treeFonts[fontIndex]){
+        treeFonts[fontIndex] = "700 " + (fontIndex/fontSteps) + "px ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace";
+      }
+      tctx.font = treeFonts[fontIndex];
+      tctx.fillStyle = col;
+      tctx.fillText(p.ch, d.x, d.y);
+    }
+    tctx.globalAlpha = 1; tctx.shadowBlur = 0;
+
+    /* estrella: aparece al final, siempre de frente */
+    var starLocal = Math.min(1, Math.max(0, (progress - 0.9)/0.1));
+    if(starLocal > 0){
+      var starCx = cx, starCy = topY - treeH*0.03;
+      var cell = maxR*0.030*(0.35 + 0.65*starLocal);
+      var rows = STAR_MAP.length, cols = STAR_MAP[0].length;
+      tctx.globalAlpha = starLocal;
+      tctx.font = "700 " + (cell*1.35).toFixed(1) + "px ui-monospace,Consolas,monospace";
+      tctx.shadowBlur = isMobile ? 10 : 16; tctx.shadowColor = "#ffcf56";
+      tctx.fillStyle = "#ffe27a";
+      for(var r2=0;r2<rows;r2++){
+        for(var c2=0;c2<cols;c2++){
+          if(STAR_MAP[r2].charAt(c2) === "*"){
+            tctx.fillText("*", starCx + (c2-(cols-1)/2)*cell, starCy + (r2-(rows-1)/2)*cell);
+          }
+        }
+      }
+      tctx.shadowBlur = 0; tctx.globalAlpha = 1;
+    }
+
+
+    /* ===== REGALOS de Navidad bajo el árbol, HECHOS DE CARACTERES =====
+       Cajitas compactas y SÓLIDAS dibujadas solo con caracteres:
+         ▬▬▬▬   tapa
+         ██▮██  cuerpo con listón vertical
+          ✿     moño
+       Van agrupadas a los lados del tronco, sin taparlo. Aparecen al
+       final del armado, creciendo desde el suelo. */
+    var giftLocal = Math.min(1, Math.max(0, (progress - 0.78)/0.22));
+    if(giftLocal > 0){
+      var groundY = topY + treeH + TH*0.085;
+      var gifts = [
+        { side:-1, off:0.42, w:0.34, box:"#e63946", lid:"#ff8fa0", ribbon:"#ffd166", delay:0.00 },
+        { side:-1, off:0.76, w:0.26, box:"#219ebc", lid:"#7fd4f7", ribbon:"#ffffff", delay:0.35 },
+        { side: 1, off:0.42, w:0.36, box:"#2a9d8f", lid:"#6fd3a7", ribbon:"#ff5d5d", delay:0.15 },
+        { side: 1, off:0.78, w:0.27, box:"#f72585", lid:"#ff85c0", ribbon:"#ffd166", delay:0.50 }
+      ];
+      var gFont = Math.max(11, Math.min(17, baseFont*1.05));
+      tctx.textAlign = "center"; tctx.textBaseline = "middle";
+      tctx.font = "700 " + gFont.toFixed(1) + "px ui-monospace,'SF Mono',Consolas,'Liberation Mono',monospace";
+      for(var gi=0; gi<gifts.length; gi++){
+        var gf = gifts[gi];
+        var gl = Math.min(1, Math.max(0, (giftLocal - gf.delay) / (1 - gf.delay)));
+        if(gl <= 0) continue;
+        var grow = 0.35 + 0.65*gl;
+        var gw = gf.w*maxR*grow;
+        var gh2 = gw*0.76*grow;
+        var gx0 = cx + gf.side*gf.off*maxR - gw/2;
+        var gy0 = groundY - gh2;
+        var tw2 = 0.92 + 0.08*Math.sin(t*0.003 + gi*1.7);
+        tctx.globalAlpha = Math.min(1, gl*1.5) * tw2;
+        /* sombra suave en el suelo (caracteres tenues) */
+        var shN = Math.max(4, Math.round(gw/gFont));
+        tctx.fillStyle = "rgba(170,190,225,.4)";
+        for(var sx=0; sx<shN; sx++){
+          tctx.fillText("·", gx0 + (sx+0.5)*(gw/shN), groundY + gh2*0.14);
+        }
+        var colsN = Math.max(5, Math.round(gw/gFont));
+        var rowsN = Math.max(3, Math.round(gh2/gFont));
+        var cellW = gw/colsN, cellH = gh2/rowsN;
+        var mid = Math.floor(colsN/2);
+        for(var ry=0; ry<rowsN; ry++){
+          for(var rx=0; rx<colsN; rx++){
+            var isLid = (ry === 0);
+            var isRibbon = (rx === mid);
+            tctx.fillStyle = isRibbon ? gf.ribbon : (isLid ? gf.lid : gf.box);
+            var ch = isRibbon ? "▮" : (isLid ? "▬" : "█");
+            tctx.fillText(ch, gx0 + cellW*(rx+0.5), gy0 + cellH*(ry+0.5));
+          }
+        }
+        /* moño con caracteres, justo sobre la tapa */
+        tctx.fillStyle = gf.ribbon;
+        tctx.shadowBlur = isMobile ? 0 : 6; tctx.shadowColor = gf.ribbon;
+        tctx.fillText("✿", gx0 + gw/2, gy0 - gFont*0.55);
+        tctx.fillText("✿", gx0 + gw/2 - cellW*1.15, gy0 - gFont*0.2);
+        tctx.fillText("✿", gx0 + gw/2 + cellW*1.15, gy0 - gFont*0.2);
+        tctx.shadowBlur = 0;
+      }
+      tctx.globalAlpha = 1;
+    }
+
+    /* nieve al pie */
+    if(progress > 0.25){
+      tctx.fillStyle = "#ffffff";
+      tctx.font = "700 " + baseFont + "px ui-monospace,Consolas,monospace";
+      for(i=0;i<46;i++){
+        var gx = cx + (Math.sin(i*12.9898)*43758.5453 % 1) * maxR*2.1;
+        var gy = topY + treeH + TH*0.085 + (Math.abs(Math.sin(i*78.233)*12543.21 % 1))*5;
+        tctx.globalAlpha = 0.5*Math.min(1,(progress-0.25)/0.4);
+        tctx.fillText("*", gx, gy);
+      }
+      tctx.globalAlpha = 1;
+    }
+  }
+
+  var lastBgFrame = 0, lastTreeFrame = 0;
+  function frame(t){
+    if(t-lastBgFrame >= 15){
+      drawBg(t, Math.min(3, (t-lastBgFrame)*0.06));
+      lastBgFrame = t;
+    }
+    if(t-lastTreeFrame >= (isMobile ? 30 : 15)){
+      drawTree(t, Math.min(3, (t-lastTreeFrame)*0.06));
+      lastTreeFrame = t;
+    }
+    requestAnimationFrame(frame);
+  }
+
+  /* ===== Controles ===== */
+  document.getElementById("btnFuegos").addEventListener("click", function(){
+    startAudioIfEnabled();
+    launchFirework(BW*0.3, BH*0.3);
+    setTimeout(function(){ launchFirework(BW*0.7, BH*0.22); }, 260);
+    setTimeout(function(){ launchFirework(BW*0.5, BH*0.38); }, 520);
+  });
+  document.getElementById("btnArmar").addEventListener("click", function(){
+    assembled = false;
+    startAudioIfEnabled();
+    document.querySelector(".membrete").classList.remove("show");
+    monoStatus.textContent = "…armando el árbol";
+    buildTree();
+  });
+  var btnSonido = document.getElementById("btnSonido");
+  var soundHint = document.getElementById("soundHint");
+  var sonidoIc = document.getElementById("sonidoIc");
+  var sonidoTxt = document.getElementById("sonidoTxt");
+  /* Sonido predeterminado: viene activado. Los navegadores solo dejan
+     sonar tras la primera interacción, así que arranca solo con el
+     primer toque en cualquier parte y sigue de fondo. */
+  var soundEnabled = true;
+  function syncSoundBtn(){
+    btnSonido.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
+    sonidoIc.innerHTML = soundEnabled ? "&#128266;" : "&#128263;";
+    sonidoTxt.textContent = soundEnabled ? "Silenciar" : "Activar sonido";
+  }
+  function syncAudioState(){
+    var playing = AudioSys.ctx && AudioSys.ctx.state === "running" && AudioSys.on;
+    soundHint.hidden = !soundEnabled || !AudioContextClass || !!playing;
+    if(playing) AudioSys.startMusic();
+    else AudioSys.stopMusic();
+  }
+  function startAudioIfEnabled(){
+    if(!soundEnabled || document.hidden) return;
+    if(!AudioSys.ctx){
+      if(!AudioSys.ensure()) return;
+      AudioSys.ctx.addEventListener("statechange", syncAudioState);
+    }
+    AudioSys.setActive(true);
+    if(AudioSys.ctx.state !== "running"){
+      var resumeTask = AudioSys.ctx.resume().catch(function(){}).then(function(){
+        if(AudioSys.resumeTask === resumeTask) AudioSys.resumeTask = null;
+        syncAudioState();
+      });
+      AudioSys.resumeTask = resumeTask;
+    }
+    syncAudioState();
+  }
+  document.addEventListener("visibilitychange", function(){
+    if(document.hidden){
+      AudioSys.setActive(false);
+      rockets.length = 0;
+      sparks.length = 0;
+      smokes.length = 0;
+    } else if(AudioSys.ctx && AudioSys.ctx.state === "running"){
+      startAudioIfEnabled();
+    }
+  });
+  btnSonido.addEventListener("click", function(){
+    soundEnabled = !soundEnabled;
+    if(soundEnabled) startAudioIfEnabled();
+    else AudioSys.setActive(false);
+    syncAudioState();
+    syncSoundBtn();
+  });
+  var btnEstilo = document.getElementById("btnEstilo");
+  var temas = ["", "theme-verde", "theme-morado"];
+  var temaIdx = 0;
+  btnEstilo.addEventListener("click", function(){
+    temaIdx = (temaIdx + 1) % temas.length;
+    document.body.classList.remove("theme-verde", "theme-morado");
+    if(temas[temaIdx]) document.body.classList.add(temas[temaIdx]);
+  });
+  document.addEventListener("pointerup", function(e){
+    if(e.target.closest("#btnSonido")) return;
+    startAudioIfEnabled();
+    if(e.target.closest("button") || e.target.closest("a")) return;
+    launchFirework(e.clientX, Math.max(e.clientY, 70));
+  });
+  document.addEventListener("keydown", function(e){
+    if(!e.target.closest("#btnSonido")) startAudioIfEnabled();
+  });
+
+  /* ===== Arranque ===== */
+  function resize(){ sizeBg(); sizeTree(); }
+  syncAudioState();
+  buildTree();
+  resize();
+  window.addEventListener("resize", resize);
+  setTimeout(function(){ launchFirework(BW*0.25, BH*0.25); }, 1900);
+  setTimeout(function(){ launchFirework(BW*0.75, BH*0.2); }, 2500);
+  requestAnimationFrame(frame);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,7 @@
+{
+  "name": "arbolnav",
+  "private": true,
+  "scripts": {
+    "dev": "node serve.cjs"
+  }
+}
