@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<title>Felices Fiestas — Tren México-Querétaro | Frente 6</title>
-<meta name="description" content="Felices fiestas e inicio de Año Nuevo. Salud, Paz y Armonía para ustedes y sus familias. Tren México-Querétaro | Frente 6.">
+<title>Feliz Navidad — Tren México-Querétaro | Frente 6</title>
+<meta name="description" content="Feliz Navidad y un próspero 2027 para quienes integran el Frente 6 del Tren México-Querétaro y para sus familias.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
@@ -106,15 +106,6 @@
   .btn.primary{color:#0a1030;background:linear-gradient(180deg,var(--gold-soft),var(--gold));border-color:transparent}
   .btn.primary:hover{filter:brightness(1.06)}
   .btn .ic{margin-right:4px;font-size:11px}
-  .sound-hint{
-    position:fixed;left:50%;bottom:14px;transform:translateX(-50%);z-index:30;
-    padding:8px 16px;border-radius:999px;font-size:12.5px;font-weight:600;color:var(--ink);
-    background:rgba(10,16,48,.82);border:1px solid rgba(255,207,86,.65);
-    box-shadow:0 6px 22px rgba(0,0,0,.45);backdrop-filter:blur(4px);
-    animation:pulseHint 1.6s ease-in-out infinite;pointer-events:none;max-width:92vw;text-align:center;
-  }
-  @keyframes pulseHint{0%,100%{opacity:.75}50%{opacity:1}}
-  .sound-hint[hidden]{display:none}
   .tip{margin-top:6px;font-size:11px;color:var(--ink-dim);text-align:center;padding:0 8px;line-height:1.45}
   footer{margin-top:16px;text-align:center;font-size:11.5px;color:var(--ink-dim);line-height:1.6;padding:0 8px}
   footer .mono{font-family:ui-monospace,Consolas,monospace;color:var(--accent)}
@@ -127,7 +118,7 @@
 </head>
 <body>
 <canvas id="bg"></canvas>
-<div class="sound-hint" id="soundHint" hidden>&#128266; Toca la pantalla para activar el sonido</div>
+<audio id="musicaNavidad" src="assets/navidad.wav" preload="none" loop></audio>
 
 <div class="wrap">
 
@@ -148,19 +139,20 @@
   </section>
   <p class="mono-line"><span class="dim">$</span> python3 arbolito.py --girar <span class="dim" id="monoStatus">…armando el árbol</span></p>
 
-  <h1 class="title">Felices Fiestas</h1>
-  <div class="subtitle">e inicio de Año Nuevo <span id="anioNuevo">2027</span></div>
+  <h1 class="title">Feliz Navidad</h1>
+  <div class="subtitle">y un próspero 2027</div>
 
   <!-- ===== MENSAJE ===== -->
   <section class="mensaje">
-    <p class="para">Les deseo a todos ustedes <strong>felices fiestas e inicio de Año Nuevo</strong>.</p>
-    <p class="para" style="margin-top:10px">Para ustedes y sus familias, mis mejores deseos de:</p>
+    <p class="para"><strong>Estimados compañeros de trabajo:</strong></p>
+    <p class="para" style="margin-top:10px">Gracias por su confianza y por trabajar juntos este año. Que esta Navidad los encuentre en familia, llenos de paz y gratitud, y que el 2027 llegue con salud, éxito y muchas razones para celebrar.</p>
     <div class="wishes">
       <span class="chip"><span class="star">&#10022;</span> Salud</span>
       <span class="chip"><span class="star">&#10022;</span> Paz</span>
-      <span class="chip"><span class="star">&#10022;</span> Armonía</span>
+      <span class="chip"><span class="star">&#10022;</span> Amor</span>
+      <span class="chip"><span class="star">&#10022;</span> Unión</span>
     </div>
-    <p class="firma">Con aprecio y los mejores deseos,
+    <p class="firma">Con cariño y gratitud,
       <span class="nombre-firma">Ing. Anselmo Acosta Viveros</span>
       <span class="cargo">Ingeniero en Sistemas · Suministros y Adquisiciones</span>
     </p>
@@ -170,13 +162,13 @@
     <button class="btn primary" id="btnFuegos" type="button" aria-label="Lanzar fuegos artificiales">Lanzar fuegos</button>
     <button class="btn" id="btnArmar" type="button" aria-label="Volver a armar el árbol">Re-armar árbol</button>
     <button class="btn" id="btnEstilo" type="button" aria-label="Cambiar estilo del árbol">Cambiar estilo</button>
-    <button class="btn" id="btnSonido" type="button" aria-pressed="true"><span class="ic" id="sonidoIc">&#128266;</span><span id="sonidoTxt">Silenciar</span></button>
+    <button class="btn" id="btnSonido" type="button" aria-pressed="false"><span class="ic" id="sonidoIc" aria-hidden="true">&#128263;</span><span id="sonidoTxt">Activar sonido</span></button>
   </div>
-  <p class="tip">El sonido viene activado por defecto: melodía, silbato, estallido y crepitación. Toca cualquier parte de la pantalla para lanzar un fuego artificial.</p>
+  <p class="tip">Toca la pantalla para lanzar fuegos artificiales</p>
 
   <footer>
     Hecho con caracteres, código y cariño &middot; <span class="mono">compilado_con_gratitud = true</span><br>
-    Tren México-Querétaro | Frente 6 &middot; Que el próximo año venga lleno de salud, paz y armonía para todos.
+    Tren México-Querétaro | Frente 6
   </footer>
 </div>
 
@@ -185,10 +177,9 @@
   "use strict";
   var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   var isMobile = window.matchMedia("(pointer: coarse)").matches || window.innerWidth < 560;
-  document.getElementById("anioNuevo").textContent = new Date().getFullYear() + 1;
 
   /* ============================================================
-     AUDIO: melodía navideña + silbato, estallido y crepitar
+     AUDIO: efectos de los fuegos artificiales
      ============================================================ */
   var AudioContextClass = window.AudioContext || window.webkitAudioContext;
   var sampleFiles = AudioContextClass && Promise.all(["launch", "burst"].map(function(name){
@@ -199,7 +190,7 @@
   })).catch(function(){ return null; });
 
   var AudioSys = {
-    ctx:null, master:null, on:false, musicTimer:null, step:0,
+    ctx:null, master:null, on:false,
     clips:null, clipsReady:null, resumeTask:null,
     voices:{launch:new Set(), burst:new Set()},
     ensure:function(){
@@ -225,48 +216,10 @@
       var now = this.ctx.currentTime;
       this.master.gain.setTargetAtTime(active ? 1 : 0, now, 0.012);
       if(!active){
-        this.stopMusic();
         Object.values(this.voices).forEach(function(voices){
           voices.forEach(function(source){ source.stop(now + 0.06); });
         });
       }
-    },
-    tone:function(freq, t0, dur, type, vol){
-      var o = this.ctx.createOscillator(), g = this.ctx.createGain();
-      o.type = type || "sine"; o.frequency.value = freq;
-      g.gain.setValueAtTime(0, t0);
-      g.gain.linearRampToValueAtTime(vol, t0 + 0.015);
-      g.gain.exponentialRampToValueAtTime(0.0001, t0 + dur);
-      o.connect(g); g.connect(this.master);
-      o.start(t0); o.stop(t0 + dur + 0.05);
-    },
-    bell:function(freq, t0, vol){
-      this.tone(freq, t0, 1.6, "sine", vol);
-      this.tone(freq*2.01, t0, 0.9, "sine", vol*0.45);
-      this.tone(freq*2.74, t0, 0.5, "sine", vol*0.22);
-      this.tone(freq*4.07, t0, 0.28, "sine", vol*0.12);
-    },
-    MELODY:[329.63,329.63,329.63, 0, 329.63,329.63,329.63, 0,
-            329.63,392.00,261.63,293.66,329.63, 0,0,0,
-            349.23,349.23,349.23,349.23,349.23,329.63,329.63,329.63,
-            293.66,293.66,329.63,293.66,392.00, 0,0,0],
-    startMusic:function(){
-      if(!this.on || this.ctx.state !== "running" || this.musicTimer) return;
-      var self = this;
-      var tick = function(){
-        var f = self.MELODY[self.step % self.MELODY.length];
-        self.step++;
-        if(f > 0){
-          var t = self.ctx.currentTime + 0.03;
-          self.bell(f, t, 0.047);
-          self.bell(f*2, t, 0.013);
-        }
-      };
-      tick();
-      this.musicTimer = setInterval(tick, 380);
-    },
-    stopMusic:function(){
-      if(this.musicTimer){ clearInterval(this.musicTimer); this.musicTimer = null; }
     },
     playEffect:function(name, volume, duration){
       if(!this.on) return;
@@ -805,7 +758,7 @@
 
   /* ===== Controles ===== */
   document.getElementById("btnFuegos").addEventListener("click", function(){
-    startAudioIfEnabled();
+    startFireworkAudio();
     launchFirework(BW*0.3, BH*0.3);
     setTimeout(function(){ launchFirework(BW*0.7, BH*0.22); }, 260);
     setTimeout(function(){ launchFirework(BW*0.5, BH*0.38); }, 520);
@@ -818,55 +771,54 @@
     buildTree();
   });
   var btnSonido = document.getElementById("btnSonido");
-  var soundHint = document.getElementById("soundHint");
+  var musicaNavidad = document.getElementById("musicaNavidad");
+  musicaNavidad.volume = 0.65;
   var sonidoIc = document.getElementById("sonidoIc");
   var sonidoTxt = document.getElementById("sonidoTxt");
-  /* Sonido predeterminado: viene activado. Los navegadores solo dejan
-     sonar tras la primera interacción, así que arranca solo con el
-     primer toque en cualquier parte y sigue de fondo. */
-  var soundEnabled = true;
+  // null indica que aún no se ha elegido si activar o silenciar el sonido.
+  var soundEnabled = null;
   function syncSoundBtn(){
     btnSonido.setAttribute("aria-pressed", soundEnabled ? "true" : "false");
     sonidoIc.innerHTML = soundEnabled ? "&#128266;" : "&#128263;";
     sonidoTxt.textContent = soundEnabled ? "Silenciar" : "Activar sonido";
   }
-  function syncAudioState(){
-    var playing = AudioSys.ctx && AudioSys.ctx.state === "running" && AudioSys.on;
-    soundHint.hidden = !soundEnabled || !AudioContextClass || !!playing;
-    if(playing) AudioSys.startMusic();
-    else AudioSys.stopMusic();
-  }
   function startAudioIfEnabled(){
     if(!soundEnabled || document.hidden) return;
-    if(!AudioSys.ctx){
-      if(!AudioSys.ensure()) return;
-      AudioSys.ctx.addEventListener("statechange", syncAudioState);
-    }
+    if(musicaNavidad.paused) musicaNavidad.play().catch(function(){});
+    if(!AudioSys.ensure()) return;
     AudioSys.setActive(true);
-    if(AudioSys.ctx.state !== "running"){
+    if(AudioSys.ctx.state !== "running" && !AudioSys.resumeTask){
       var resumeTask = AudioSys.ctx.resume().catch(function(){}).then(function(){
-        if(AudioSys.resumeTask === resumeTask) AudioSys.resumeTask = null;
-        syncAudioState();
+        AudioSys.resumeTask = null;
       });
       AudioSys.resumeTask = resumeTask;
     }
-    syncAudioState();
+  }
+  function startFireworkAudio(){
+    if(soundEnabled === null){
+      soundEnabled = true;
+      syncSoundBtn();
+    }
+    startAudioIfEnabled();
   }
   document.addEventListener("visibilitychange", function(){
     if(document.hidden){
+      musicaNavidad.pause();
       AudioSys.setActive(false);
       rockets.length = 0;
       sparks.length = 0;
       smokes.length = 0;
-    } else if(AudioSys.ctx && AudioSys.ctx.state === "running"){
+    } else {
       startAudioIfEnabled();
     }
   });
   btnSonido.addEventListener("click", function(){
     soundEnabled = !soundEnabled;
     if(soundEnabled) startAudioIfEnabled();
-    else AudioSys.setActive(false);
-    syncAudioState();
+    else {
+      musicaNavidad.pause();
+      AudioSys.setActive(false);
+    }
     syncSoundBtn();
   });
   var btnEstilo = document.getElementById("btnEstilo");
@@ -878,9 +830,8 @@
     if(temas[temaIdx]) document.body.classList.add(temas[temaIdx]);
   });
   document.addEventListener("pointerup", function(e){
-    if(e.target.closest("#btnSonido")) return;
-    startAudioIfEnabled();
-    if(e.target.closest("button") || e.target.closest("a")) return;
+    if(e.button !== 0 || e.target.closest("button, a")) return;
+    startFireworkAudio();
     launchFirework(e.clientX, Math.max(e.clientY, 70));
   });
   document.addEventListener("keydown", function(e){
@@ -889,7 +840,6 @@
 
   /* ===== Arranque ===== */
   function resize(){ sizeBg(); sizeTree(); }
-  syncAudioState();
   buildTree();
   resize();
   window.addEventListener("resize", resize);
